@@ -114,6 +114,8 @@ enum { W = 264, M = 16, CW = W - 2 * M, H = 462, H_NOTE = 498, FOOT = 34 };
 
 @interface App : NSObject <NSApplicationDelegate, NSPopoverDelegate>
 - (void)reapply:(int)tries;
+- (void)buildCard;
+- (void)showZoom;
 @end
 static void usb_arrived(void *app, io_iterator_t it) {
   io_object_t o; int ours = 0;       // other USB devices are ignored
@@ -551,6 +553,38 @@ static void usb_arrived(void *app, io_iterator_t it) {
 }
 @end
 
+// Draws the card into a picture file, for the README: no camera, no desktop in the shot
+@interface Stage : NSWindow
+@end
+@implementation Stage
+- (BOOL)isKeyWindow { return YES; }
+- (BOOL)isMainWindow { return YES; }
+@end
+@implementation App (Picture)
+- (int)picture:(NSString *)path dark:(BOOL)dark {
+  [self buildCard];
+  res.selectedSegment = 1; hz.selectedSegment = 0; zoom = 140; [self showZoom];
+  look.state = NSControlStateValueOn; strength.doubleValue = 50; light.doubleValue = 0;
+  NSView *card = pop.contentViewController.view;
+  pop.contentViewController = nil;
+  NSRect r = NSMakeRect(0, 0, W, H);
+  Stage *w = [[Stage alloc] initWithContentRect:r styleMask:NSWindowStyleMaskBorderless backing:NSBackingStoreBuffered defer:NO];
+  w.releasedWhenClosed = NO; w.opaque = NO; w.backgroundColor = NSColor.clearColor;
+  w.appearance = [NSAppearance appearanceNamed:dark ? NSAppearanceNameDarkAqua : NSAppearanceNameAqua];
+  NSBox *back = [[NSBox alloc] initWithFrame:r];
+  back.boxType = NSBoxCustom; back.borderWidth = 0; back.cornerRadius = 12; back.contentViewMargins = NSMakeSize(0, 0);
+  back.fillColor = dark ? [NSColor colorWithWhite:0.17 alpha:1] : [NSColor colorWithWhite:0.96 alpha:1];
+  back.contentView = card; w.contentView = back;
+  [w setFrameOrigin:NSMakePoint(-4000, -4000)]; [w orderFrontRegardless];
+  [NSRunLoop.currentRunLoop runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.6]];
+  NSBitmapImageRep *b = [[NSBitmapImageRep alloc] initWithBitmapDataPlanes:NULL pixelsWide:W * 3 pixelsHigh:H * 3 bitsPerSample:8
+    samplesPerPixel:4 hasAlpha:YES isPlanar:NO colorSpaceName:NSDeviceRGBColorSpace bytesPerRow:0 bitsPerPixel:0];
+  b.size = r.size;
+  [back cacheDisplayInRect:r toBitmapImageRep:b];
+  return [[b representationUsingType:NSBitmapImageFileTypePNG properties:@{}] writeToFile:path atomically:YES] ? 0 : 1;
+}
+@end
+
 int main(int argc, char **argv) {
   @autoreleasepool {
     if (argc > 1 && !strcmp(argv[1], "--now")) { AVCaptureDevice *d = av_camera(); if (!d) return 1; print_now(d); return 0; }
@@ -562,7 +596,9 @@ int main(int argc, char **argv) {
     }
     NSApplication *a = NSApplication.sharedApplication;
     [a setActivationPolicy:NSApplicationActivationPolicyAccessory];   // no Dock icon
-    static App *d; d = [App new]; a.delegate = d; [a run];
+    static App *d; d = [App new];
+    if (argc == 4 && !strcmp(argv[1], "--picture")) return [d picture:@(argv[2]) dark:!strcmp(argv[3], "dark")];
+    a.delegate = d; [a run];
   }
   return 0;
 }

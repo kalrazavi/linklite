@@ -1,10 +1,14 @@
 # Changelog
 
-Every version of LinkLite, what I noticed, and what changed. Everything here happened on 28 Dec 2026. The code came to GitHub in one piece at v1.10, so the earlier versions have no commits of their own.
+Every version of LinkLite, what I noticed, and what changed. Everything here happened on 28 Dec 2026. The code came to GitHub in one piece at v1.10, so the versions before that have no commits of their own.
 
 Versions marked *not installed* were built, but the next one replaced them before I ran them.
 
 ---
+
+## v1.11 · Pictures
+### Added
+- The installer also draws the card, light and dark, into `preview/`, so the README can show it without a camera or a desktop in the shot. Nothing changes in the app itself.
 
 ## v1.10 · New defaults
 ### Changed

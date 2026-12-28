@@ -4,6 +4,11 @@ Copyright (c) 2026 Ali Razavi. All rights reserved. Owned and controlled solely 
 
 **A tiny menu bar remote for the Insta360 Link 2 Pro on the Mac.** It appears when the camera turns on and disappears when it turns off. No preview window, no account, no internet use. About 700 lines of Objective-C.
 
+<p>
+  <img src="preview/card_dark.png" width="264" alt="The LinkLite card in dark mode: resolution, hertz, a round camera pad with zoom, and Compensation with the Softness and Light sliders">
+  <img src="preview/card_light.png" width="264" alt="The same card in light mode">
+</p>
+
 ## Why I built it
 
 Call apps kept dropping my camera to a lower resolution, showing an empty picture, or picking the wrong camera. Fixing it meant opening Insta360's full Link Controller every time, and I only needed a handful of its buttons. LinkLite is those buttons and nothing else.

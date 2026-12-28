@@ -8,11 +8,12 @@ mkdir -p "$B/Contents/MacOS" && cp Info.plist "$B/Contents/" || fail "could not 
 clang -fobjc-arc -Os -Wl,-dead_strip,-x -mmacosx-version-min=11.0 -o "$B/Contents/MacOS/LinkLite" main.m -framework Cocoa -framework AVFoundation -framework CoreMedia -framework CoreMediaIO -framework IOKit -weak_framework ServiceManagement 2>build.log || fail "build failed"
 codesign -s - --force "$B" 2>>build.log || fail "signing failed"
 echo "Measuring... about 15 seconds."; : > measure.log; pgrep -x LinkLite >/dev/null && weigh "old version, idle"
+mkdir -p preview; for m in light dark; do "$B/Contents/MacOS/LinkLite" --picture "preview/card_$m.png" $m 2>>build.log; done   # pictures for the README
 pkill -x LinkLite; sleep 1
 mkdir -p "$HOME/Applications"; rm -rf "$D"; ditto "$B" "$D" || fail "could not copy the app"
 open "$D" || fail "could not open the app"
 sleep 8; pgrep -x LinkLite >/dev/null || fail "LinkLite closed right after opening"
 weigh "new version, idle"; ls -l "$D/Contents/MacOS/LinkLite" >> measure.log
-echo "OK 1.10 $(date)" > install.log
+echo "OK 1.11 $(date)" > install.log
 echo "LinkLite is running. Its icon shows at the top right whenever the camera is on."
 read -r -p "Press Enter to close. " _
