@@ -1,4 +1,4 @@
-# LinkLite
+# LinkLite: lightweight Insta360 Link 2 Pro controller for Mac
 
 Copyright (c) 2026 Ali Razavi. All rights reserved. Owned and controlled solely by Ali Razavi. Terms: see LICENSE.
 
@@ -61,6 +61,10 @@ I decided what the app should do, tested every version in real calls and threw o
 Version history, including what I took out again: [the changelog below](#changelog).
 
 *LinkLite is an independent project and is not affiliated with or endorsed by Insta360.*
+
+## About the author
+
+Built by **Ali Razavi**, an AI implementation and customer success specialist working with voice AI and AI agents. More of my apps are on [my GitHub profile](https://github.com/kalrazavi), and you can find me on [LinkedIn](https://www.linkedin.com/in/ali-razavi-k/).
 
 ## Changelog
 Every version of LinkLite, what I noticed, and what changed. Everything here happened on 28 Dec 2026. The code came to GitHub in one piece at v1.10, so the versions before that have no commits of their own.
